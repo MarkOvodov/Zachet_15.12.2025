@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 #include <string>
+#include <fstream>
 
 using namespace std;
 
@@ -37,13 +38,53 @@ public:
     void setSalary(double newSalary) {
         salary = newSalary;
     }
-};
+}
+
+class Manager : public Employee {
+private:
+    string department;
+
+public:
+    Manager() {
+        Employee();
+        department = "";
+    };
+
+    Manager(string name_, int id_, double salary_, string department) {
+        Employee(string name_, int id_, double salary_);
+        department = department_
+    }
+
+    double getSalary() {
+        return Employee::getSalary() * 1.1
+    };
+
+    string getDepartment() {
+        return department
+    }
+}
 
 bool isValidEmployeeData(const string& name, int id, double salary) {
     if (name != "" and id > 0 and salary >= 0) { return true; }
 
     else { return false; };
 }
+
+void saveToFile(const Employee employees[], int size, const string& filename) {
+    ofstream file(filename);
+    if (!file.is_open()) {
+        cout << "Error" << endl;
+        return;
+    }
+
+    for (int i = 0; i < size; i++) {
+        file << employees[i].getID() << " "
+            << employees[i].getName() << " "
+            << fixed << setprecision(2) << employees[i].getSalary() << endl;
+    }
+    file.close();
+}
+
 
 int main() {
     Employee workers[5];
